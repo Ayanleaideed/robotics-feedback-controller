@@ -1,0 +1,188 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+
+WorldInfo {
+  ERP 1
+  basicTimeStep 4
+}
+Viewpoint {
+  orientation 0 0 1 3.1415926535897936
+  position 1.6004280503922461 2.4941431287225774e-09 0.9976264730868037
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+DirectionalLight {
+  direction -1 -1 0
+}
+Floor {
+}
+DEF MOTOR Robot {
+  translation 0 0 1
+  rotation 1 0 0 -1.5707953071795862
+  children [
+    DEF BODY Solid {
+      translation -0.05 0 0
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+            }
+          }
+          geometry Cylinder {
+            height 0.1
+            radius 0.05
+          }
+        }
+      ]
+    }
+    DEF JOINT HingeJoint {
+      jointParameters HingeJointParameters {
+        dampingConstant 0.05
+      }
+      device [
+        RotationalMotor {
+        }
+        PositionSensor {
+        }
+      ]
+      endPoint Solid {
+        rotation 1 0 0 0
+        children [
+          DEF SHAFT_SHAPE Pose {
+            rotation 0 1 0 1.5708
+            children [
+              Shape {
+                appearance Appearance {
+                  material Material {
+                  }
+                }
+                geometry Cylinder {
+                  height 0.1
+                  radius 0.002
+                }
+              }
+            ]
+          }
+          DEF PENDULUM Solid {
+            translation 0.04 0.13 0
+            rotation 0 0 1 1.5708
+            children [
+              DEF ROD_SHAPE Shape {
+                appearance Appearance {
+                  material Material {
+                    diffuseColor 1 0.8 0
+                  }
+                }
+                geometry Box {
+                  size 0.3 0.01 0.01
+                }
+              }
+              DEF MASS Solid {
+                translation 0.15 0 0
+                children [
+                  DEF MASS_SHAPE Shape {
+                    appearance Appearance {
+                      material Material {
+                        diffuseColor 0 0.4 0.2
+                      }
+                    }
+                    geometry Sphere {
+                      radius 0.02
+                    }
+                  }
+                ]
+                boundingObject USE MASS_SHAPE
+                physics Physics {
+                  density -1
+                  mass 0.1
+                }
+              }
+            ]
+            boundingObject USE ROD_SHAPE
+            physics Physics {
+              density -1
+              mass 0.01
+            }
+          }
+        ]
+        name "solid(1)"
+        boundingObject USE SHAFT_SHAPE
+        physics Physics {
+          density -1
+          mass 0.1
+        }
+      }
+    }
+    DEF INDICATOR HingeJoint {
+      jointParameters HingeJointParameters {
+      }
+      device [
+        RotationalMotor {
+          name "rotational motor indicator"
+          maxVelocity 1000
+          maxTorque 1000
+        }
+      ]
+      endPoint Solid {
+        translation 0.025 0 0
+        rotation 1 0 0 1.5708
+        children [
+          Pose {
+            translation -0.01 0 0
+            rotation 0 1 0 1.5708
+            children [
+              DEF INDICATOR Shape {
+                appearance Appearance {
+                  material Material {
+                    transparency 0.8
+                  }
+                }
+                geometry Cylinder {
+                  height 0.001
+                  radius 0.3
+                }
+              }
+              Pose {
+                translation 0.15 0 0
+                children [
+                  Shape {
+                    appearance Appearance {
+                      material Material {
+                        diffuseColor 1 0 0
+                      }
+                    }
+                    geometry Box {
+                      size 0.3 0.005 0.005
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+        name "solid(2)"
+      }
+    }
+  ]
+  controller "webots_pid_controller_windup"
+}
+Solid {
+  translation 0 1.06 1
+  children [
+    DEF BOX_SHAPE Shape {
+      geometry Box {
+      }
+    }
+  ]
+  boundingObject USE BOX_SHAPE
+  physics Physics {
+    density -1
+    mass 500
+  }
+}
